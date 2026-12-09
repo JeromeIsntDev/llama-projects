@@ -12,9 +12,10 @@
 # command is being ran from.
 # '-B' specifies the build folder name and CMake will create it for us.
 # Optional Directives/Flags:
-# '-G' specifies the generator to use. 
-# 'cmake -S . -B build -G "MSYS MakeFiles"'; Available generators can be found by
-# running 'cmake --help'; cmake picks the default for your platform if none is given
+# '-G' specifies the generator to use.
+# 'cmake -S . -B build -G "MSYS MakeFiles"'; Available generators can be found
+# by running 'cmake --help'; cmake picks the default for your platform if none
+# is given
 
 # Without specifying any flags no debugs symbols will appear.
 # When configuring you need to include '-DCMAKE_BUILD_TYPE=Debug'.
@@ -29,18 +30,19 @@
 # COMPILING 
 
 # To compile, run with 'cmake --build build --parallel 8'.
-# '--build' directive specifies where you generated the files from the configuration
-# step, looks into it and run commands for the generated files. 
-# '--parallel 8' specifies how many concurrent builds to perform. By default, MakeFiles
-# use 1. By specifying, you allow CMake to use your CPU cores effectively and reduce
-# overall build time.
+# '--build' directive specifies where you generated the files from the
+# configuration step, looks into it and run commands for the generated files.
+# '--parallel 8' specifies how many concurrent builds to perform. By default,
+# MakeFiles use 1. By specifying, you allow CMake to use your CPU cores
+# effectively and reduce overall build time.
 
-# Add the 'build' directory or whatever you named it to the .gitignore. Builds should
-# not be committed to the repo. The CMakeLists.txt should be the only source on how the 
-# project is built. 
-# Once the configuration is done, there is no need to reconfigure again if any src files
-# are changed. Running the build step will update the build files accordingly. 
-# The executable can be found in one of the directories or sub-directories.  
+# Add the 'build' directory or whatever you named it to the .gitignore. Builds
+# should not be committed to the repo. The CMakeLists.txt should be the only
+# source on how the project is built.
+# Once the configuration is done, there is no need to reconfigure again if any
+# src files are changed. Running the build step will update the build files
+# accordingly.
+# The executable can be found in one of the directories or sub-directories.
 
 
 # CMake needs to know what version to use
@@ -53,9 +55,9 @@ project(SomeProjectName)
 
 # Create an executable with the name and then a list of src files
 # to compile; The src file path are relative to the CMakeLists.txt
-# Another way to refer to an executable is a target; Targets are 
-# how src files are defined, include directories, libraries to search,
-# compiler flags and etc. 
+# Another way to refer to an executable is a target; Targets are how src
+# files are defined, include directories, libraries to search, compiler flags
+# and etc.
 # Src files can be listed as:
 # add_executable(app main.cpp thing.cpp)
 # or

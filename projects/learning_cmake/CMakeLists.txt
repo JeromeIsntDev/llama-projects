@@ -8,8 +8,8 @@
 # Before compiling we need to configure the CMake.
 # Run with 'cmake -S . -B build' in the same directory as the CMake.
 # '-S' tells CMake where is the CMakeLists.txt file. The '.' is the argument;
-# Telling CMake that the file is in the same/current directory as where the command is
-# being ran from.
+# Telling CMake that the file is in the same/current directory as where the
+# command is being ran from.
 # '-B' specifies the build folder name and CMake will create it for us.
 # Optional Directives/Flags:
 # '-G' specifies the generator to use. 

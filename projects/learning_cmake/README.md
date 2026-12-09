@@ -1,7 +1,9 @@
 # Project Description
-This project is used to document my experience re-learning CMake with
-the assistance of YouTube videos and Qwen 4. The resources will be
-included below.
+This project is a simple guide on how to use CMake and how to maintain it with
+dependencies. The information provided is the bare minimum to get started and
+is a good jumping off point for anything more complex. CMake is not a build system, 
+but instead it is a project file generator. A `CMakeLists.txt` must be in the root folder.
+This is where the configuration will start.
 
 # How-To Use
 
@@ -11,12 +13,6 @@ included below.
   features such as `CMAKE_UNITY_BUILD`.
 - A C++ compiler (GCC/MinGW, MSVC or Clang).
 - A generator. CMake picks the default for your platform if none is given.
-
-## Project Layout
-
-CMake is not a build system, but instead it is a project file generator. A
-`CMakeLists.txt` must be in the root folder. This is where the configuration
-will start.
 
 ## Step 1 - Configuration
 
@@ -37,7 +33,7 @@ cmake -S . -B build
 `-G` specifies the generator to use:
 
 ```bash
-cmake -S . -B build -G "MSYS Makefiles"
+cmake -S . -B build -G "{your choice of generator}"
 ```
 
 Available generators can be found by running `cmake --help`. CMake picks the
@@ -55,6 +51,10 @@ If built for release, replace accordingly.
 
 When configuring for Visual Studio, there is no need to specify the build type.
 It can be specified at build time with `--config Debug`.
+
+```bash
+cmake --build build-vs --config Debug
+```
 
 ## Step 2 - Compiling
 

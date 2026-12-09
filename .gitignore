@@ -37,3 +37,6 @@ build/
 build*/
 out/
 cmake-build-*/
+
+# VSCode
+.vscode/

@@ -138,7 +138,7 @@ can tell CMake to compile them as a feature:
 ```cmake
 target_compile_features(app PRIVATE cxx_std_23)
 ```
--# Note: As of editing this file, C++26 support does not exist for every compiler.
+> Note: As of editing this file, C++26 support does not exist for every compiler.
 
 
 ### Linking Extra Libraries (MinGW/MSYS Only)

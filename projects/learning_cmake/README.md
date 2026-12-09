@@ -133,12 +133,13 @@ endif()
 
 When using new features from C++20 and higher, there may be a need to add
 compile flags to enable those features. Instead of hardcoding those features we
-can tell CMake to compile them as a feature. This can be used to specify the
-specific version of C++ to compile in:
+can tell CMake to compile them as a feature:
 
 ```cmake
 target_compile_features(app PRIVATE cxx_std_23)
 ```
+-# Note: As of editing this file, C++26 support does not exist for every compiler.
+
 
 ### Linking Extra Libraries (MinGW/MSYS Only)
 

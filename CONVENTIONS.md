@@ -13,3 +13,5 @@
 \- If you are unsure, state that directly without reasoning.
 
 \- Do NOT do any git actions without asking.
+
+\- Do NOT write or generate any code unless explicitly told so.

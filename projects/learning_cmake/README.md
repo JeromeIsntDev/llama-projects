@@ -4,6 +4,8 @@ dependencies. The information provided is the bare minimum to get started and
 is a good jumping off point for anything more complex. CMake is not a build system, 
 but instead it is a project file generator. A `CMakeLists.txt` must be in the root folder.
 This is where the configuration will start.
+> Model used for Consulting: Qwen 4 (No Generated Code)
+> Model used for Formatting: Gemma 4 (Generated Markdown)
 
 # Chapters
 1. [How-to Use Standalone](#1-how-to-use-standalone)

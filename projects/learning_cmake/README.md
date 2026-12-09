@@ -1,7 +1,7 @@
 # Project Description
-This project is used to document my experience re-learning CMake with the
-assistance of YouTube videos and Qwen 4. The resources will be included
-below.
+This project is used to document my experience re-learning CMake with
+the assistance of YouTube videos and Qwen 4. The resources will be
+included below.
 
 # Disclaimer & Usage
 - AI will only be used as a consult and may be used to provide examples.

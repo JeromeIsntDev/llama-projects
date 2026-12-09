@@ -235,10 +235,10 @@ the File Explorer, and selecting the 'Open with Visual Studio' option.
 If this option does not show up for you, you either have the context setting
 turned off or you do not have a version Visual Studio installed. Either way,
 you can also open it via opening it from Visual Studio. 
-![alt text](visual_studio/context_menu.png)
-Once you do so, you will realize that the CMake will be automatically
+![alt text](visual_studio/context_menu.png)\
+Once you do, you will realize that the CMake will be automatically
 configured and the top bar will look something like this:
-![alt text](visual_studio/top_bar.png)
+![alt text](visual_studio/top_bar.png)\
 You now can run the build directly by pressing the filled 'Play' icon with 
 the name of your Application. All executables will show up in the dropdown.
 If you check your project folder, you will find 2 new folders '.vs' and 'out'.

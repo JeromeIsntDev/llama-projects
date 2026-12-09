@@ -31,3 +31,9 @@
 *.out
 *.app
 .aider*
+
+# Build directories
+build/
+build*/
+out/
+cmake-build-*/

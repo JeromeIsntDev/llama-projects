@@ -5,6 +5,7 @@ this is a multiline comment
 */
 
 // defines the executable program's package; the "header" of this file
+// 'main' package is required for the entry point 
 package main
 
 // imports formatted input and output

@@ -12,7 +12,7 @@ Ramblings & Prelude
 > language diversity in my life (and time away from C++ :P)
 
 # AI Disclaimer & Usage
-- None as of yet (09 Dec 2026)
+- Qwen 4 (Consult)
 
 # Resouces
 - [GeeksForGeeks](https://www.geeksforgeeks.org/go-language/go/)

@@ -1,22 +1,19 @@
-# Section 1 - Setting up llama.cpp
+# Setting up llama.cpp
 
 ## Disclaimer
-This is not a guide to 'properly' set up llama.cpp. This is just the
-most straightforward method I have found to set it up quickly and
-with the least amount of hassle. You will **not** need to build
-or compile anything. You will download ready-made programs and
-run them.
-
-This guide presumes you are using **Windows 10 or Windows 11**.
+This is an informal guide on how to setup llama.cpp. This guide is not in-depth 
+and should not be used to troubleshoot issues that involve issues beyond the 
+initial setup of llama.cpp. 
+> This guide presumes you are using **Windows 11**.
 
 ## Prerequisites
-- A Windows 10 or 11 computer (64-bit).
+- A Windows 11 computer (64-bit).
 - An internet connection.
 - Free disk space: about **1 GB** for llama.cpp, plus **2 to 25 GB** per model.
 - At least **8 GB of RAM** (16 GB or more is much better).
-- A graphics card (GPU) is helpful but **not required**.
+- A graphics card (GPU) is HIGHLY recommended but **not required**.
 
-You do **not** need Python, pip, CMake, Visual Studio or Git for this section.
+> You do **not** need Python, pip, CMake, Visual Studio or Git for this section.
 
 ---
 
@@ -26,7 +23,8 @@ You do **not** need Python, pip, CMake, Visual Studio or Git for this section.
 You need to know this to pick the right download in Step 2.
 
 1. Press `Ctrl` + `Shift` + `Esc` to open **Task Manager**.
-2. Click the **Performance** tab (on Windows 11 it's the second icon on the left, it looks like a heart-rate graph).
+2. Click the **Performance** tab (on Windows 11 it's the second icon on the left, 
+it looks like a heart-rate graph).
 3. Write down the following:
 
 | Click on | What to write down | Example |
@@ -39,94 +37,58 @@ You need to know this to pick the right download in Step 2.
 > memory, you have built-in graphics. Treat this as **No GPU** in Step 2.
 
 ### 0.2 Turn on file extensions
-Windows hides the end of file names (like `.txt` or `.bat`) by default. You will need to see them to create `.bat` files.
+Windows hides the end of file names (like `.txt` or `.bat`) by default. You will 
+need to see them to create `.bat` files.
 
 - **Windows 11:** Open any folder → click **View** at the top → **Show** → tick **File name extensions**.
-- **Windows 10:** Open any folder → click the **View** tab at the top → tick **File name extensions**.
-
-### 0.3 How to open a Command Prompt in a folder
-You'll do this a lot, so here it is once:
-1. Open the folder in **File Explorer**.
-2. Click on the **address bar** at the top (where it shows the folder path), type `cmd` and press `Enter`.
-
-A black window called **Command Prompt** opens, already inside that folder.
 
 ---
 
 ## Step 1: Getting llama.cpp
-1. Go to the [llama.cpp](https://github.com/ggml-org/llama.cpp) repo.
-2. Click on [Releases](https://github.com/ggml-org/llama.cpp/releases) on the right side of the page.
-3. **Do not** use the release with the green **Latest** badge. Instead, use the newest release at the top
-   of the list whose name looks like `b12823` (a "b" followed by numbers). It will have an orange
-   **Pre-release** badge. These are the newest builds and are updated almost daily.
-4. Scroll down to the **Assets** section of that release. If not every file is shown, click
-   **Show all assets**.
+1. Copy-paste the command below into 'Windows Powershell' and press 'Enter'. 
+```powershell
+irm https://llama.app/install.ps1 | iex
+```
+This will download llama onto your system. Restart the terminal session by 
+closing the Powershell window and opening a new one.
 
-## Step 2: Getting the correct version of llama.cpp
-Pick **one** file from the table, based on what you wrote down in Step 0.1.
-The `bXXXXX` part of the name will be whatever build number you picked in Step 1.
+2. Check that it has downloaded correctly. Copy-paste the command below and 
+press 'Enter'.
+```powershell
+llama --version
+```
+If something like the message below appears, you have successfully downloaded 
+llama.cpp. If it does not, try the above command again.
+```powershell
+version: 1.1.1-dev (build 13112, commit 0a59041a3)
+built with Clang 20.1.8 for Windows x86_64
+```
 
-Arranged from Slowest to Fastest:
+## Step 2: Finding Models
+A "model" is the AI brain itself. llama.cpp is just the program that runs it. 
+llama.cpp uses model files ending in **`.gguf`**, no other file types.
 
-| Your computer | Download this file | Notes |
-|---|---|---|
-| **No GPU** (or built-in graphics only) | `llama-bXXXXX-bin-win-cpu-x64.zip` | Works on every PC. Slowest. |
-| **Any GPU** (AMD, Intel Arc, or NVIDIA) | `llama-bXXXXX-bin-win-vulkan-x64.zip` | Good choice for most people with a graphics card. |
-| **NVIDIA GPU** | `llama-bXXXXX-bin-win-cuda-13.5-x64.zip` **and** `cudart-llama-bin-win-cuda-13.5-x64.zip` | Fastest on NVIDIA. You need **both** files. |
+1. Filtering Models
+Go to [Hugging Face Model Hub](https://huggingface.co/models). On the left side, 
+under 'Apps', select 'llama.cpp'. This will filter out models that llama cannot 
+run.
 
-> **NVIDIA users:** The `cudart-...` file contains extra files that the CUDA version needs to run. If the CUDA 13.5
-> version does not work on your computer, update your graphics driver from
-> [NVIDIA's website](https://www.nvidia.com/Download/index.aspx), or try the `cuda-12.4` pair of files instead.
+2. **Mixture of Experts**(MoE) Models
+A MoE model, in a butchered summary, uses a small portion of the total number 
+of parameters per token instead of using the entire network of parameters. 
+An easy way to spot MoE models are through their naming convention, for example:
+```
+Qwen4-35B-A3B-GGUF
+35B is the total parameter, being 35 billion
+A3B is the parameter used per token, being 3 billion
+```
 
-> **Not sure?** Pick the **Vulkan** version if you have any graphics card, or the **CPU** version if you don't.
-> You can always download another one later.
-
-> Laptops with a Snapdragon (ARM) processor should pick the file ending in `arm64.zip` instead of `x64.zip`.
-
-## Step 3: Unzip
-1. Open **File Explorer** and go to your **Documents** folder (or somewhere you deem logical).
-2. Right-click on an empty space → **New** → **Folder**. Name it `Llama`.
-3. Go to your **Downloads** folder. Right-click the llama.cpp `.zip` file → **Extract All...**
-4. Click **Browse...**, choose the `Llama` folder you just made, and click **Extract**.
-5. **NVIDIA users:** do the same for the `cudart-...zip` file, extracting it into the **same** `Llama` folder.
-6. Open the `Llama` folder. You should see a lot of files, including one called **`llama-server.exe`**.
-
-> If you instead see a single folder inside `Llama`, open it. That inner folder is where `llama-server.exe`
-> lives, and that is the folder you will use for the rest of this guide.
-
-## Step 4: Checking That It Works
-1. Open a Command Prompt in your `Llama` folder (see [Step 0.3](#03-how-to-open-a-command-prompt-in-a-folder)).
-2. Type the following and press `Enter`:
-   ```bat
-   llama-server.exe --version
-   ```
-   You should see some text with a version number. That means llama.cpp is working.
-3. If you downloaded the Vulkan or CUDA version, also run:
-   ```bat
-   llama-server.exe --list-devices
-   ```
-   You should see your graphics card's name in the list. If you don't, see [Troubleshooting](#troubleshooting).
-
-> **"Windows protected your PC"?** Because these programs are new, Windows may show a blue warning.
-> Since you downloaded them from the official llama.cpp GitHub page, click **More info** → **Run anyway**.
-
-## Step 5: Finding Models
-A "model" is the AI brain itself. llama.cpp is just the program that runs it. llama.cpp uses model files
-ending in **`.gguf`**.
-
-Go to [Hugging Face Model Hub](https://huggingface.co/models) to find LLM models.
-Here are some models I recommend:
-- [unsloth/Qwen3.6-35B-A3B-GGUF For Coding](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF)
-- [unsloth/gpt-oss-20b-GGUF For General](https://huggingface.co/unsloth/gpt-oss-20b-GGUF)
-- [unsloth/gemma-4-26B-A4B-it-qat-GGUF For General](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF)
-
-If you prefer to search for your own, I recommend searching for models that are **Mixture of Experts (MoE)**.
-You can usually spot them by a name like `35B-A3B`: the model is big (35B) but only uses a small part (3B)
-at a time, so it runs much faster than its size suggests.
-
-### Will the model fit on my computer?
-A simple rule: **the model file should be smaller than your RAM + your GPU memory, with a few GB to spare.**
-
+3. Selecting a Model
+It is recommended to find a reputable source; unsloth and bartowski are examples. 
+Models ending with 'GGUF' can also be trusted. It is recommend to use models with 
+the additional '-it' or '-chat' in their names, as those models have been 
+tweaked to prevent 'rambling'. 
+```
 | Your computer | Look for models around... |
 |---|---|
 | 8 GB RAM, no GPU | 1B to 4B, file size under 3 GB |
@@ -134,37 +96,54 @@ A simple rule: **the model file should be smaller than your RAM + your GPU memor
 | 16 GB RAM + 8 GB GPU | up to 14B, or MoE models like `gpt-oss-20b` |
 | 32 GB RAM + 12 GB GPU or more | MoE models like `35B-A3B` |
 
-### Which file do I pick? (Quantization)
+Here are some models I recommend:
+| Model  | Purpose |
+|-------|-----|
+| [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) | Coding |
+| [unsloth/gpt-oss-20b-GGUF For General](https://huggingface.co/unsloth/gpt-oss-20b-GGUF) | ChatGPT Lite |
+| [unsloth/gemma-4-26B-A4B-it-qat-GGUF For General](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF) | General |
+```
+
+4. Selecting the model version
 Most model pages offer several versions with names like `Q8_0`, `Q4_K_M` or `Q3_K_S`. These are the same
 model shrunk by different amounts:
 - **Bigger number** (`Q8`, `Q6`) = better quality, bigger file, slower.
 - **Smaller number** (`Q3`, `Q2`) = lower quality, smaller file, faster.
 - **`Q4_K_M`** (or Unsloth's `UD-Q4_K_XL`) is the sweet spot for most people. Start there.
 
-## Step 6: Installing Model
-1. Open a Command Prompt in your `Llama` folder ([Step 0.3](#03-how-to-open-a-command-prompt-in-a-folder)).
+> You can give Hugging Face your hardware to help you find a suitable model 
+> but you will have to sign in.
+
+## Step 3: Installing the Model
+1. Open Powershell if you haven't already.
 2. On the model's Hugging Face page, click **Use this model** on the top right, then click **llama.cpp**.
-3. Copy the `llama-server` command it shows you. It will look something like this:
-   ```bat
-   llama-server -hf unsloth/gpt-oss-20b-GGUF:Q4_K_M
+3. Copy the `llama` command it shows you. It will look something like this:
+   ```powershell
+   llama serve -hf unsloth/gpt-oss-20b-GGUF:Q4_K_M
    ```
-   Write down the part after `-hf` (here `unsloth/gpt-oss-20b-GGUF:Q4_K_M`). You'll need it in Step 8.
-4. Right-click inside the Command Prompt window to paste it, then press `Enter`.
+4. Copy it and right-click inside the Powershell window to paste it, then press `Enter`.
 5. The model will begin downloading. This can take a while for large models.
 6. When the download finishes the model will start up. Once you see a line saying `listening on`,
-   press `Ctrl` + `C` to stop it, and close the window.
+   press `Ctrl` + `C` to stop it.
 
 ### Removing models
-Models take up a lot of disk space. All Hugging Face models are downloaded to `C:\Users\<YOURUSER>\.cache\huggingface\hub`
-(paste `%USERPROFILE%\.cache\huggingface\hub` into the File Explorer address bar to jump straight there).
+Models take up a lot of disk space. All Hugging Face models are downloaded to 
+`C:\Users\<YOURUSER>\.cache\huggingface\hub` (paste `%USERPROFILE%\.cache\huggingface\hub` 
+into the File Explorer address bar to jump straight there).
 To remove a model, close llama.cpp and delete that model's folder.
 
-## Step 7: Running llama.cpp for the First Time
-In a Command Prompt in your `Llama` folder, run:
-```bat
-llama-server.exe --host 127.0.0.1 --port 9931
+## Step 4: Running llama.cpp for the First Time
+Copy and paste the command into Powershell:
+```powershell
+llama serve --host 127.0.0.1 --port 9931
 ```
-> Using PowerShell instead of Command Prompt? Put `./` in front: `./llama-server.exe --host 127.0.0.1 --port 9931`
+> The '--host' directive tells what IP to host llama on. In this case, we are 
+> hosting it locally. You can change this if you plan on accessing llama 
+> through the internet; this guide does not cover that.
+
+> The '--port' directive tell what network port to use to access llama. In this 
+> case, we are using the default. But it has been explicitly typed out so that 
+> this guide can remain consistent for all users.
 
 Lots of text will scroll past. Wait until you see lines like these:
 ```bat
@@ -172,15 +151,22 @@ srv    operator():   [     cache] {YOURMODEL}
 srv  server_on_li: listening on http://127.0.0.1:9931
 ```
 1. Open any web browser and go to **http://127.0.0.1:9931**. The llama.cpp WebUI should appear.
-2. In the chat, click on the dropdown and select your model. This will load up the model.
-3. Once it has fully loaded, send a message such as "Hello!" to check if it works.
+2. In the chatbox, click on the dropdown and select your model. This will load up 
+the model. Don't worry if your device's fans speed up, this is normal. 
+3. Once it has fully loaded, send a message such as "Hello!".
+4. Go back to Powershell. You have succeeded if you see something like this:
+```
+[52053] 1.27.546.608 I slot print_timing: id  0 | task 0 | prompt processing, 
+n_tokens =    313, progress = 0.38, t =   4.68 s / 66.90 tokens per second
+```
+> Since llama.cpp has not been configured, it is likely any prompt you 
+> send will take a long time to process and will eat through your computer's
+> hardware, slowing down all processes.
 
-Since the model is not configured yet, do not be surprised if the reply is slow or your computer
-begins to slow down. Steps 8 to 10 fix this.
+5. In Powershell, press 'Ctrl' and 'C' together. This will end the prompt 
+processing early. Press 'Ctrl' and 'C' again. This will close llama.
 
-> `127.0.0.1` means "this computer". Nobody else on the internet or your network can reach it.
 
-To stop llama.cpp, click on the black window and press `Ctrl` + `C`, or just close the window.
 
 ## Step 8: Making a Quickstart (.bat) File
 Typing the command every time is tedious. A `.bat` file is a small text file that Windows runs for you

@@ -25,18 +25,17 @@ accessible.
 
 ## How to refer to this repo?
 If you are new to the concept of locally-hosted LLMs or have no clue where to 
-start, it is recommended to take a look at [how-to-setup](how-to-setup), it 
+start, it is recommended to take a look at [how-to-setup](how-to), it 
 contains the details and instructions on how to setup llama and aider.
 
 # Project List
 1. [Learning CMake](projects/learning_cmake)
 2. [Learning GoLang](projects/learning_golang)
 
-## Files
-- `CONVENTION.md`: Conventions that the AI will follow; occurs on setup.
-
 ## Disclaimer & AI Usage
-- This project uses AI beyond that of local models, such as Claude, ChatGPT, DeepSeek, etc. 
-The usage of these LLMs are for documentation and research.
-- Each project will have a README.md with their own disclaimers declaring the usage
-of AI within that project.
+- LLMs beyond locally-hosted ones are not used in any of these projects 
+directly. They will be used to help configure the locally-hosted LLMs.
+- The usage of locally-hosted LLMs will be declared for each project in the 
+respective README.md.
+- Not all projects will use the locally-hosted LLMs extensively, some projects 
+will use the LLMs as consultants; debugging and error-checking.

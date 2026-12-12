@@ -68,13 +68,11 @@ built with Clang 20.1.8 for Windows x86_64
 A "model" is the AI brain itself. llama.cpp is just the program that runs it. 
 llama.cpp uses model files ending in **`.gguf`**, no other file types.
 
-1. Filtering Models
-Go to [Hugging Face Model Hub](https://huggingface.co/models). On the left side, 
+1. Go to [Hugging Face Model Hub](https://huggingface.co/models). On the left side, 
 under 'Apps', select 'llama.cpp'. This will filter out models that llama cannot 
 run.
 
-2. **Mixture of Experts**(MoE) Models
-A MoE model, in a butchered summary, uses a small portion of the total number 
+2. A MoE model, in a butchered summary, uses a small portion of the total number 
 of parameters per token instead of using the entire network of parameters. 
 An easy way to spot MoE models are through their naming convention, for example:
 ```
@@ -83,12 +81,10 @@ Qwen4-35B-A3B-GGUF
 A3B is the parameter used per token, being 3 billion
 ```
 
-3. Selecting a Model
-It is recommended to find a reputable source; unsloth and bartowski are examples. 
+3. It is recommended to find a reputable source; unsloth and bartowski are examples. 
 Models ending with 'GGUF' can also be trusted. It is recommend to use models with 
 the additional '-it' or '-chat' in their names, as those models have been 
 tweaked to prevent 'rambling'. 
-```
 | Your computer | Look for models around... |
 |---|---|
 | 8 GB RAM, no GPU | 1B to 4B, file size under 3 GB |
@@ -102,10 +98,9 @@ Here are some models I recommend:
 | [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) | Coding |
 | [unsloth/gpt-oss-20b-GGUF For General](https://huggingface.co/unsloth/gpt-oss-20b-GGUF) | ChatGPT Lite |
 | [unsloth/gemma-4-26B-A4B-it-qat-GGUF For General](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF) | General |
-```
 
-4. Selecting the model version
-Most model pages offer several versions with names like `Q8_0`, `Q4_K_M` or `Q3_K_S`. These are the same
+
+4. Most model pages offer several versions with names like `Q8_0`, `Q4_K_M` or `Q3_K_S`. These are the same
 model shrunk by different amounts:
 - **Bigger number** (`Q8`, `Q6`) = better quality, bigger file, slower.
 - **Smaller number** (`Q3`, `Q2`) = lower quality, smaller file, faster.

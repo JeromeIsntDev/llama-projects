@@ -1,23 +1,42 @@
 # llama-projects
-## Details & Purpose
-- Projects that use the open-source LLM handler 'llama.cpp'
-- Additional aid and assistance provided by 'aider', an open-source AI pair programming tool
-- To archive what I learn and write guides that may be useful for beginners or intermediate programmers like myself
 
-## Models and Their Usage
+## Details
+A repository with projects that been assisted with 
+[llama.cpp](https://github.com/ggml-org/llama.cpp)
+and [aider](https://aider.chat/), along with a simple guide on how to setup
+and use Llama for general projects and with aider as a harness for coding or 
+note-taking.
 
-| Model                                              | Usage                  |
-|----------------------------------------------------|------------------------|
-| unsloth/Qwen4-35B-A3B-GGUF:Q4_K_XL                 | Code Generation        |
-| unsloth/gemma-4-26B-A4B-it-qat-GGUF:Q4_K_XL        | Planning and Consulting |
-> Models provided by HuggingFace
+## Purpose
+1. Archive projects that I've wanted to try with the assistance of locally 
+hosted LLMs.
+2. Provide a source and evidence for new or junior programmers to refer to 
+on the usage of local LLMs, and how to set them up.
+
+## Why llama.cpp and aider?
+Llama.cpp, is the one of the most lightweight and performant options
+amongst the different ways to use llama. Due to that nature, it is also more
+accessible to people who may have devices that have weaker hardware, such as 
+students. aider.chat provides a straight forward way to use 'harnessing' that
+is cost-free and could be used with other LLMs that are hosted by companies.
+Though there are many options to make use of locally-hosted LLMs, the 
+provided resources and documentation for both make it all around the most 
+accessible.
+
+## How to refer to this repo?
+If you are new to the concept of locally-hosted LLMs or have no clue where to 
+start, it is recommended to take a look at [how-to-setup](how-to-setup), it 
+contains the details and instructions on how to setup llama and aider.
 
 # Project List
 1. [Learning CMake](projects/learning_cmake)
+2. [Learning GoLang](projects/learning_golang)
 
 ## Files
-- `CONVENTIONS.md`: Conventions that the AI will follow; occurs on setup.
+- `CONVENTION.md`: Conventions that the AI will follow; occurs on setup.
 
 ## Disclaimer & AI Usage
-- This project uses AI beyond that of local models, such as Claude, ChatGPT, DeepSeek, etc. The usage of these LLMs are for documentation and research.
-- Each project will their own README.md file that will mention if different models are used and/or vibe-coding was part of it.
+- This project uses AI beyond that of local models, such as Claude, ChatGPT, DeepSeek, etc. 
+The usage of these LLMs are for documentation and research.
+- Each project will have a README.md with their own disclaimers declaring the usage
+of AI within that project.

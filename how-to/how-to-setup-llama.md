@@ -234,11 +234,7 @@ pause
   **http://127.0.0.1:9931** in your browser.
 - **Desktop shortcut:** right-click `start-llama.bat` → (**Show more options** on Windows 11) →
   **Send to** → **Desktop (create shortcut)**.
-- **Open the browser automatically:** add this line just above `llama serve ^`. The page may show an
-  error for a few seconds while the model loads. Just refresh it.
-  ```bat
-  start "" http://127.0.0.1:9931
-  ```
+
 > You are free to change these templates based on the recommend settings for 
 > the model you are using; you can either spend time tweaking the settings 
 > yourself or use recommended settings that the hugging face page that you 

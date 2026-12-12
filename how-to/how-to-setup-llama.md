@@ -4,7 +4,6 @@
 This is an informal guide on how to setup llama.cpp. This guide is not in-depth 
 and should not be used to troubleshoot issues that involve issues beyond the 
 initial setup of llama.cpp. 
-> This guide presumes you are using **Windows 11**.
 
 ## Prerequisites
 - A Windows 11 computer (64-bit).
@@ -12,7 +11,6 @@ initial setup of llama.cpp.
 - Free disk space: about **1 GB** for llama.cpp, plus **2 to 25 GB** per model.
 - At least **8 GB of RAM** (16 GB or more is much better).
 - A graphics card (GPU) is HIGHLY recommended but **not required**.
-
 > You do **not** need Python, pip, CMake, Visual Studio or Git for this section.
 
 ---

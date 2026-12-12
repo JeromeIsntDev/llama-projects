@@ -85,6 +85,7 @@ A3B is the parameter used per token, being 3 billion
 Models ending with 'GGUF' can also be trusted. It is recommend to use models with 
 the additional '-it' or '-chat' in their names, as those models have been 
 tweaked to prevent 'rambling'. 
+
 | Your computer | Look for models around... |
 |---|---|
 | 8 GB RAM, no GPU | 1B to 4B, file size under 3 GB |
@@ -151,8 +152,7 @@ the model. Don't worry if your device's fans speed up, this is normal.
 3. Once it has fully loaded, send a message such as "Hello!".
 4. Go back to Powershell. You have succeeded if you see something like this:
 ```
-[52053] 1.27.546.608 I slot print_timing: id  0 | task 0 | prompt processing, 
-n_tokens =    313, progress = 0.38, t =   4.68 s / 66.90 tokens per second
+[52053] 1.27.546.608 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    313, progress = 0.38, t =   4.68 s / 66.90 tokens per second
 ```
 > Since llama.cpp has not been configured, it is likely any prompt you 
 > send will take a long time to process and will eat through your computer's
@@ -196,7 +196,7 @@ llama serve ^
 pause
 ```
 
-### Template B: Weaker computer (Step 9 explains each line)
+### Template B: Weaker computer
 ```bat
 @echo off
 title llama.cpp server

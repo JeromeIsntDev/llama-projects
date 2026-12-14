@@ -1,6 +1,6 @@
 package main
 
-import "fmt"
+import _"fmt"
 
 // Decleration of New Type
 type GameState int;
@@ -15,6 +15,5 @@ const (
 var CurrentGameState GameState;
 
 func GameState_Init(){
-	fmt.Println("Game State Init");
 	CurrentGameState = GS_MainMenu;
 }

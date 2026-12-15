@@ -70,13 +70,7 @@ func setRowText(row int, text string, isCentered bool, isHighlighted bool) {
 	if isHighlighted {
 		text = "\033[1m\033[4m" + text + "\033[0m";
 	}
-	text = strings.Repeat(" ", left) + text;
-	// Ensure we don't exceed screen width
-	if len(text) > screenWidth {
-		text = text[:screenWidth]
-	} else {
-		text = text + strings.Repeat(" ", screenWidth - len(text))
-	}
+	text = strings.Repeat(" ", left) + text + strings.Repeat(" ", padding)
 	screenRows[row] = text;
 }
 

@@ -1,11 +1,29 @@
 package main
 
-func changeScene(scn string) {
-	clearRows();
-	scenes[scn]();
+type Scene interface {
+	Init();
+	Enter();
+	Update();
+	Exit();
 }
 
-func setMenu(){
+func changeScene(scn string) {
+	clearScene();
+	currentScene = scenes[scn];
+	currentScene.Init();
+}
+
+func clearScene() {
+	clear(buttons)
+	for i := 0; i < len(screenRows); i++ {
+		clearRow(i);
+    }
+}
+
+type MenuScene struct {
+}
+
+func (menu MenuScene) Init(){
 	setRowText(0, "Welcome to {insert name}!", true, false);
 	
 	playBtn := createButton(12, true, "button_play", "Play");
@@ -14,6 +32,9 @@ func setMenu(){
 
 	playBtn.prev = qtBtn;
 	playBtn.next = setngsBtn;
+	playBtn.setOnClick(func() {
+		changeScene("template");
+	});
 
 	setngsBtn.prev = playBtn;
 	setngsBtn.next = qtBtn;
@@ -24,6 +45,24 @@ func setMenu(){
 	currentButton = playBtn;
 }
 
-func setTemplate() {
-	setRowText(0, "This is a template scene", true, false);
+func (menu MenuScene) Enter(){}
+func (menu MenuScene) Update(){}
+func (menu MenuScene) Exit(){}
+
+type TemplateScene struct {
 }
+
+func (tmpSn TemplateScene) Init() {
+	setRowText(0, "This is a template scene", true, false);
+
+	backBtn := createButton(13, true, "button_back", "Back");
+	backBtn.setOnClick(func(){
+		changeScene("mainmenu");
+	});
+
+	currentButton = backBtn;
+}
+
+func (tmpSn TemplateScene) Enter(){}
+func (tmpSn TemplateScene) Update(){}
+func (tmpSn TemplateScene) Exit(){}

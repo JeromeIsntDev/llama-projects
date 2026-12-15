@@ -18,6 +18,10 @@ func createButton(r int, c bool, n string, t string) *Button {
 	return newS;
 }
 
+func (btn* Button) setOnClick(fn func()) {
+	btn.onClick = fn;
+}
+
 func deleteButton(n string) {
 	delete(buttons, n);
 }

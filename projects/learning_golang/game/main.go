@@ -89,6 +89,11 @@ func printFrame() {
 	//Bottom Border
 	defer printBorder();
 
+	// Clear all rows before printing new content
+	for i := 0; i < len(screenRows); i++ {
+		screenRows[i] = strings.Repeat(" ", screenWidth)
+	}
+
 	for _, btn := range buttons {
 		if btn == currentButton {
 			setRowText(btn.row, btn.text, btn.centered, true);

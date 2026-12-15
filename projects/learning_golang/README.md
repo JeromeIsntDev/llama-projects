@@ -35,9 +35,20 @@ refresh rate. CLEARING THE ARRAY DOES NOTHING. Ok, I'm actually done this
 time. So, in summary. Created a way to "display" a frame, created a 
 skeleton UI framework, and did a simple scene switcher. yippie
 
+## Dec 15 2026
+Added proper scene swapping; used interfaces. Interfaces has sort of a 
+pseudo inheritance kind of filling? I wanted to say type erasure but 
+that's not really what it is. Feels similar? Can't say, haven't had 
+the pleasure to do type-erasure in a long time. Also used anonymous 
+functions which are practically just lambdas. Less work today cause 
+I got other plans. Messed up with aider cause it provided a cover-up 
+fix. Typical of AI nowadays. Funny part is when the change is what 
+I had already thought of but wanted a more elegegant solution. I'll 
+sit on this for a while before trying again. Might do some Godot stuff 
+now instead. inb4 I never come back to this project. 
 
 # AI Disclaimer & Usage
-- Qwen 4 & Qwen 3 Coder (Consult & Syntax)
+- Qwen 4 & Qwen 3 Coder (Consult, Syntax & Debugging)
 
 # Resouces
 - [GeeksForGeeks](https://www.geeksforgeeks.org/go-language/go/)

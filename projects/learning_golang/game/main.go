@@ -70,7 +70,7 @@ func setRowText(row int, text string, isCentered bool, isHighlighted bool) {
 	if isHighlighted {
 		text = "\033[1m\033[4m" + text + "\033[0m";
 	}
-	text = strings.Repeat(" ", left) + text + strings.Repeat(" ", padding)
+	text = strings.Repeat(" ", left) + text;
 	screenRows[row] = text;
 }
 
@@ -98,7 +98,8 @@ func printFrame() {
 	}
 
 	for i := 0; i < len(screenRows); i++ {
-        fmt.Println(screenRows[i]);
+		// Erases whole line 
+        fmt.Println("\033[2K", screenRows[i]);
     }
 }
 

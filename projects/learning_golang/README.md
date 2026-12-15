@@ -45,7 +45,11 @@ I got other plans. Messed up with aider cause it provided a cover-up
 fix. Typical of AI nowadays. Funny part is when the change is what 
 I had already thought of but wanted a more elegegant solution. I'll 
 sit on this for a while before trying again. Might do some Godot stuff 
-now instead. inb4 I never come back to this project. 
+now instead. inb4 I never come back to this project. Okay, so quick 
+look at the ANSI codes show that you can just clear a line with 
+"\033[2K" so I'm just going to use. I don't see a point in adding 
+padding at the back since it's a waste or memory and terminal just 
+to print nothing at the back that won't even be used.
 
 # AI Disclaimer & Usage
 - Qwen 4 & Qwen 3 Coder (Consult, Syntax & Debugging)

@@ -11,11 +11,11 @@ import (
 const screenWidth = 80;
 const screenHeight = 26;
 
+var scenes map [string] Scene;
+var currentScene Scene;
+
 // Screen Buffers
 var screenRows [screenHeight - 2]string;
-
-var scenes map[string]func()
-var currentScene func()
 
 // ================ UI ================= //
 var buttons map [string]*Button;
@@ -24,10 +24,10 @@ var currentButton *Button;
 
 func init(){
 	buttons = make(map[string]*Button);
-	scenes = make(map[string]func());
-
-	scenes["mainmenu"] = setMenu;
-	scenes["template"] = setTemplate;
+	scenes = make(map[string]Scene);
+	scenes["mainmenu"] = MenuScene{};
+	scenes["template"] = TemplateScene{};
+	currentScene = scenes["mainmenu"];
 }
 
 func main(){
@@ -36,8 +36,9 @@ func main(){
     }
     defer keyboard.Close()
 
+	currentScene.Init();
+
 	GameState_Init();
-	setMenu();
 	HideCursor();
 	gameLoop();
 }
@@ -110,13 +111,6 @@ func clearRow(row int) {
 	screenRows[row] = strings.Repeat(" ", screenWidth);
 }
 
-func clearRows() {
-	clear(buttons)
-	for i := 0; i < len(screenRows); i++ {
-		clearRow(i);
-    }
-}
-
 func detectInput() {
         // Capture a key event
     _, key, err := keyboard.GetKey()
@@ -132,10 +126,8 @@ func detectInput() {
 		currentButton = currentButton.btn_Next();
 	case key == keyboard.KeyEsc:
 		CurrentGameState = GS_Quit;
-	case key == keyboard.KeyArrowLeft:
-		changeScene("template");
-	case key == keyboard.KeyArrowRight:
-		changeScene("mainmenu");
+	case key == keyboard.KeyEnter:
+		if currentButton.onClick != nil { currentButton.onClick(); }
     default:
         // Handle other keys if needed
         // fmt.Printf("Key pressed: %c\n", char)

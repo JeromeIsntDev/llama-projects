@@ -15,10 +15,11 @@ A step-by-step guide to running AI models on your own Windows PC.
 10. [Tuning for Weaker Computers](#10-tuning-for-weaker-computers)
 11. [Benchmarking](#11-benchmarking)
 12. [Saving Computer Resources](#12-saving-computer-resources)
-13. [Managing Models](#13-managing-models)
-14. [Updating llama.cpp](#14-updating-llamacpp)
-15. [Troubleshooting](#15-troubleshooting)
-16. [Additional Resources](#16-additional-resources)
+13. [Optional: Model Presets (models.ini)](#13-optional-model-presets-modelsini)
+14. [Managing Models](#14-managing-models)
+15. [Updating llama.cpp](#15-updating-llamacpp)
+16. [Troubleshooting](#16-troubleshooting)
+17. [Additional Resources](#17-additional-resources)
 
 ---
 
@@ -129,10 +130,10 @@ You will use PowerShell for most steps.
    ```
 2. You should see something like this:
    ```
-   version: 1.1.1-dev (build 13112, commit 0a59041a3)
+   version: 1.1.1-dev (build 13219, commit e3473aa5c)
    built with Clang 20.1.8 for Windows x86_64
    ```
-3. If you see an error instead, see [Troubleshooting](#15-troubleshooting).
+3. If you see an error instead, see [Troubleshooting](#16-troubleshooting).
 
 > **The `llama` command has several parts.** The main ones are:
 >
@@ -239,7 +240,7 @@ They are the same model, shrunk by different amounts.
 > - `:Q4_K_M` is the quantization (see [Step 6.5](#step-65-pick-a-quantization)).
 
 > Models are saved to `C:\Users\<YOURUSER>\.cache\huggingface\hub`.
-> See [Section 13](#13-managing-models) to list or remove them.
+> See [Section 14](#14-managing-models) to list or remove them.
 
 ---
 
@@ -416,7 +417,8 @@ pause
 
 > **You can change these templates.** Many Hugging Face model pages list
 > recommended settings (like `--temp`). Copy those into your `.bat` file.
-> The full list of flags is in the [official server docs][server-docs].
+> A short list of common flags is in [llama_flags.md](llama_flags.md).
+> The full list is in the [official server docs][server-docs].
 
 [server-docs]: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
 
@@ -449,7 +451,8 @@ Use this section if:
 | `--parallel` (`-np`) | Chats at the same time | `1` |
 | `--batch-size` (`-b`) | Text read at once (logical) | `512` |
 | `--ubatch-size` (`-ub`) | Text read at once (physical) | `256` |
-| `--reasoning-budget` | How long "thinking" models think | `512`, or `0` for off |
+| `--reasoning` (`-rea`) | Turns "thinking" on or off | `off` |
+| `--reasoning-budget` | How long "thinking" models think | `512` |
 | `--fit` | Auto-fits the model in memory | `on` (already the default) |
 
 > **`--ctx-size`** is usually the biggest memory saver.
@@ -616,9 +619,139 @@ Picking a new model in the browser does not unload the old one.
 
 ---
 
-## 13. Managing Models
+## 13. Optional: Model Presets (models.ini)
+**This section is optional.** Skip it if one `start-llama.bat` works for you.
 
-### Step 13.1: List your downloaded models
+The templates in [Section 9](#9-configuration-the-quickstart-file) use the **same settings
+for every model**. But each model works best with its own settings.
+A `models.ini` file lets you save settings **per model**, and give each model a short name.
+
+| Without `models.ini` | With `models.ini` |
+|---|---|
+| One set of flags for every model | Each model gets its own settings |
+| Long names like `unsloth/gpt-oss-20b-GGUF:Q4_K_M` | Short names you choose, like `gpt-oss` |
+
+> Short names are handy for other programs.
+> The [aider guide](how-to-setup-aider.md) uses them.
+
+### Step 13.1: Make a folder for llama.cpp
+1. Make a new folder, like `Documents\Llama`.
+2. Move your `start-llama.bat` into it.
+
+> `start-llama.bat` and `models.ini` must be in the **same folder**.
+
+### Step 13.2: Create the file
+1. In that folder, right-click on an empty space → **New** → **Text Document**.
+2. Rename it to `models.ini`. Replace the `.txt` part completely.
+3. Windows warns you about changing the extension. Click **Yes**.
+
+### Step 13.3: Paste the template
+1. Right-click `models.ini` → **Edit in Notepad**
+   (or **Open with** → **Notepad**).
+2. Paste this in:
+   ```ini
+   version = 1
+
+   ; Settings for every model
+   [*]
+   ngl = all
+   ncmoe = 28
+   ctk = q4_0
+   ctv = q4_0
+   c = 65536
+   fa = on
+   t = 4
+   repeat-penalty = 1.0
+   dedup-cache-models = true
+
+   ; One section per model. The name in [ ] is the model's short name.
+   [gpt-oss]
+   hf-repo = unsloth/gpt-oss-20b-GGUF:Q4_K_M
+   temp = 1.0
+   top-p = 1.0
+   top-k = 0
+
+   [qwen4]
+   hf-repo = unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M
+   temp = 0.6
+   top-p = 0.95
+   top-k = 20
+   ```
+3. Change the model sections to match **your** downloaded models.
+   Use the same names as `llama download -hf` in [Step 7.2](#step-72-download-it).
+4. Change `t = 4` to the number of **Cores** from
+   [Step 4.1](#step-41-find-out-what-hardware-you-have).
+5. Press `Ctrl` + `S` to save.
+
+> The `[*]` settings match [Template A](#template-a-computer-with-a-decent-gpu).
+> On a weaker computer, use the values from
+> [Template B](#template-b-weaker-computer) instead (for example `c = 8192`).
+
+> The `temp`, `top-p` and `top-k` values above are examples.
+> Use the recommended settings from each model's Hugging Face page.
+
+### Step 13.4: Rules for models.ini
+- **Each setting is a flag without the dashes.**
+  `--ctx-size 8192` becomes `ctx-size = 8192`. The short form `c = 8192` also works.
+- **`[*]`** holds settings for **every** model.
+- **`[any-name]`** starts a model section. The name you pick is the model's short name.
+  It is shown in the browser dropdown, and other programs use it too.
+- A model section needs **one** of these, to say which model file to use:
+  - `hf-repo = uploader/model-GGUF:quant` for a model from Hugging Face.
+  - `model = C:\full\path\to\model.gguf` for a `.gguf` file on your PC.
+- A setting in a model section **replaces** the same setting in `[*]`.
+- Lines starting with `;` are notes. llama.cpp ignores them.
+- Flags that are on or off use `true` or `false`. Example: `jinja = true`.
+
+> **What the other lines do:**
+> - `version = 1` must be the first line. Leave it as is.
+> - `dedup-cache-models = true` hides the long-name copy of each model from
+>   the dropdown, so each model is only listed once.
+
+### Step 13.5: Point start-llama.bat at models.ini
+1. Right-click `start-llama.bat` → **Edit in Notepad**.
+2. Replace everything with this:
+   ```bat
+   @echo off
+   title llama.cpp
+   cd /d "%~dp0"
+
+   llama serve ^
+       --models-preset models.ini ^
+       --models-max 1 ^
+       --host 127.0.0.1 --port 9931
+
+   pause
+   ```
+3. Save.
+
+> **What these flags do:**
+> - `--models-preset models.ini` loads your settings file.
+> - `--models-max 1` keeps only one model in memory (see [Step 12.2](#step-122-keep-only-one-model-loaded-at-a-time)).
+
+> **Keep model flags out of the `.bat` file.** Flags in `start-llama.bat`
+> (like `--temp` or `--ctx-size`) **replace** the same setting in `models.ini`,
+> for **every** model. Put them in `models.ini` instead.
+> Only `--host`, `--port`, `--models-max` and `--sleep-idle-seconds` belong in the `.bat` file.
+
+### Step 13.6: Use it
+1. Double-click `start-llama.bat`.
+2. Wait for `listening on`. You should also see a line for each model section, like:
+   ```
+   srv    operator():   [    preset] gpt-oss
+   ```
+3. Open **http://127.0.0.1:9931**. Your short names are in the model dropdown.
+
+> **Changed `models.ini`?** Close llama.cpp and start it again.
+
+> **All your models are downloaded?** Add `offline = true` under `[*]`.
+> llama.cpp then never goes online to check for model updates.
+
+---
+
+## 14. Managing Models
+
+### Step 14.1: List your downloaded models
 Paste this into PowerShell:
 ```powershell
 llama serve --cache-list
@@ -626,7 +759,7 @@ llama serve --cache-list
 
 > **`--cache-list`** shows every model you have downloaded, then exits.
 
-### Step 13.2: Remove a model
+### Step 14.2: Remove a model
 Models take a lot of disk space. Delete the ones you don't use.
 
 1. Close llama.cpp.
@@ -640,7 +773,7 @@ Models take a lot of disk space. Delete the ones you don't use.
 
 ---
 
-## 14. Updating llama.cpp
+## 15. Updating llama.cpp
 llama.cpp updates very often. Update it every few weeks.
 
 1. Paste this into PowerShell and press `Enter`:
@@ -658,7 +791,7 @@ llama.cpp updates very often. Update it every few weeks.
 
 ---
 
-## 15. Troubleshooting
+## 16. Troubleshooting
 This section will grow based on feedback.
 
 | Problem | Fix |
@@ -671,17 +804,24 @@ This section will grow based on feedback.
 | Replies are very slow | Use a smaller model or quantization. See [Section 11][t-11]. |
 | No models in the dropdown | Download one first. See [Section 7][t-7]. |
 | Browser page does not load | Wait for `listening on`. Open `http://127.0.0.1:9931`. |
+| A `models.ini` model is missing | Check its section has `hf-repo` or `model`. Restart llama.cpp. See [Step 13.4][t-134]. |
+| `models.ini` settings are ignored | A flag in `start-llama.bat` replaces them. See [Step 13.5][t-135]. |
 
 [t-51]: #step-51-install-llamacpp
 [t-95]: #step-95-rules-for-editing-a-bat-file
+[t-134]: #step-134-rules-for-modelsini
+[t-135]: #step-135-point-start-llamabat-at-modelsini
 [t-10]: #10-tuning-for-weaker-computers
 [t-11]: #11-benchmarking
 [t-7]: #7-downloading-a-model
 
 ---
 
-## 16. Additional Resources
+## 17. Additional Resources
 - [llama.cpp GitHub Repository](https://github.com/ggml-org/llama.cpp)
 - [llama-server flags (official documentation)](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
+- [Model presets / models.ini (official documentation)](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md#model-presets)
 - [llama-bench (official documentation)](https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md)
 - [Hugging Face Model Hub](https://huggingface.co/models)
+- [Common llama.cpp flags (this repo)](llama_flags.md)
+- **Next step:** [Using Aider with llama.cpp](how-to-setup-aider.md)

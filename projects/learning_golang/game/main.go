@@ -58,7 +58,7 @@ func gameLoop(){
 
 func setRowText(row int, text string, isCentered bool, isHighlighted bool) {
 	// check row within bounds
-	if 	(row < 0) || (row > screenWidth) {
+	if 	(row < 0) || (row >= len(screenRows)) {
 		return;
 	}
 	padding, left := 0, 0;
@@ -71,6 +71,12 @@ func setRowText(row int, text string, isCentered bool, isHighlighted bool) {
 		text = "\033[1m\033[4m" + text + "\033[0m";
 	}
 	text = strings.Repeat(" ", left) + text;
+	// Ensure we don't exceed screen width
+	if len(text) > screenWidth {
+		text = text[:screenWidth]
+	} else {
+		text = text + strings.Repeat(" ", screenWidth - len(text))
+	}
 	screenRows[row] = text;
 }
 
@@ -88,11 +94,6 @@ func printFrame() {
 	printBorder();
 	//Bottom Border
 	defer printBorder();
-
-	// Clear all rows before printing new content
-	for i := 0; i < len(screenRows); i++ {
-		screenRows[i] = strings.Repeat(" ", screenWidth)
-	}
 
 	for _, btn := range buttons {
 		if btn == currentButton {

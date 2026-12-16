@@ -13,8 +13,9 @@ A step-by-step guide to coding with a local AI model on your own Windows PC.
 8. [First Run](#8-first-run)
 9. [Aider Commands](#9-aider-commands)
 10. [Updating Aider](#10-updating-aider)
-11. [Troubleshooting](#11-troubleshooting)
-12. [Additional Resources](#12-additional-resources)
+11. [Uninstalling Aider](#11-uninstalling-aider)
+12. [Troubleshooting](#12-troubleshooting)
+13. [Additional Resources](#13-additional-resources)
 
 ---
 
@@ -32,6 +33,9 @@ A step-by-step guide to coding with a local AI model on your own Windows PC.
 | Word | Meaning |
 |---|---|
 | **Aider** | A program that lets an AI model read and edit the code in your project. |
+| **Python** | The programming language aider is written in. Aider needs it to run. |
+| **pip** | Python's tool for installing programs, like aider. It comes with Python. |
+| **PATH** | The list of folders Windows searches when you type a command. |
 | **Git** | A program that saves versions of your files. Aider needs it. |
 | **Repository (repo)** | A project folder that Git is tracking. |
 | **Commit** | A saved version of your files in Git. |
@@ -47,13 +51,12 @@ A step-by-step guide to coding with a local AI model on your own Windows PC.
   ([Section 9](how-to-setup-llama.md#9-configuration-the-quickstart-file) of that guide).
 - At least one model downloaded.
 - **Git.** See [Step 5.1](#step-51-install-git).
+- **Python 3.12.** See [Step 5.3](#step-53-install-python-312).
+  Aider does **not** work with Python 3.13 or newer.
 
 > **Recommended:** set up `models.ini`
 > ([Section 13](how-to-setup-llama.md#13-optional-model-presets-modelsini) of the llama.cpp guide).
 > It gives your models short names, which are much easier to type in aider.
-
-> You do **not** need to install Python yourself.
-> The aider installer gets its own copy if needed.
 
 > **Pick a model that is good at coding.** Aider works best with bigger models.
 > Very small models (1B to 4B) often fail to edit files correctly.
@@ -111,32 +114,85 @@ git config --global user.email "you@example.com"
 
 > You only need to do this once per computer.
 
-### Step 5.3: Install aider
-1. Paste this command into PowerShell and press `Enter`:
+### Step 5.3: Install Python 3.12
+Aider is written in Python, so it needs Python to run.
+
+> **The version matters.** Aider only works with **Python 3.10, 3.11 or 3.12**.
+> It does **not** work with Python 3.13 or newer.
+> This guide uses **Python 3.12**.
+
+1. Check whether you already have Python. Paste this into PowerShell and press `Enter`:
    ```powershell
-   powershell -ExecutionPolicy ByPass -c "irm https://aider.chat/install.ps1 | iex"
+   py --list
    ```
-2. Wait for it to finish.
-3. **Close PowerShell and open a new one.** The new window can now find `aider`.
+   - If you see `3.12` in the list, skip to [Step 5.4](#step-54-check-python).
+   - If you see an error, or only other versions, keep going.
+2. Paste this command and press `Enter`:
+   ```powershell
+   winget install --id Python.Python.3.12 -e --scope user
+   ```
+3. Wait for it to finish.
+4. **Close PowerShell and open a new one.** The new window can now find Python.
 
 > **What this command does:**
-> - `irm` (Invoke-RestMethod) downloads the official install script.
-> - `| iex` (Invoke-Expression) runs that script.
-> - `-ExecutionPolicy ByPass` lets the script run in this window only.
-> - The script installs aider, and Python 3.12 if needed, for your user.
+> - `winget install` downloads and installs a program.
+> - `--id Python.Python.3.12 -e` picks **exactly** Python 3.12 from python.org.
+> - `--scope user` installs it for your user only. No admin password is needed.
+> - It also adds Python to your PATH, so PowerShell can find Python and aider.
 
-> **Other ways to install** (not needed if the command above worked):
-> - With Python 3.8 to 3.13 installed:
->   `python -m pip install aider-install` then `aider-install`
-> - See the [aider installation guide](https://aider.chat/docs/install.html).
+> **Already have Python 3.13 or newer?** Keep it. Python versions can live side by side.
+> Install 3.12 as well. This guide always picks 3.12 with `py -3.12`.
 
-### Step 5.4: Check that it worked
+> **Typing `python` may open the Microsoft Store.** Close it.
+> Install Python with the `winget` command above instead.
+
+### Step 5.4: Check Python
+1. In the **new** PowerShell window, paste this and press `Enter`:
+   ```powershell
+   py -3.12 --version
+   ```
+2. You should see:
+   ```
+   Python 3.12.10
+   ```
+3. If you see `No suitable Python runtime found`, Python 3.12 is not installed.
+   Redo [Step 5.3](#step-53-install-python-312).
+
+> **`py` is the Python launcher.** It is installed with Python.
+> `py -3.12` means "use Python 3.12", even if you have other versions.
+
+### Step 5.5: Install aider with pip
+**pip** is Python's tool for installing programs. It comes with Python.
+
+1. Paste this command into PowerShell and press `Enter`:
+   ```powershell
+   py -3.12 -m pip install -U --upgrade-strategy only-if-needed aider-chat
+   ```
+2. Wait. pip downloads aider and many packages it needs. This can take a few minutes.
+3. When it finishes, you should see a line starting with `Successfully installed`.
+4. **Close PowerShell and open a new one.** The new window can now find `aider`.
+
+> **What this command does:**
+> - `py -3.12` uses Python 3.12.
+> - `-m pip install` runs pip for **that** Python and installs a package.
+> - `-U` gets the latest version.
+> - `--upgrade-strategy only-if-needed` only updates other packages when aider needs it.
+>   This avoids breaking other Python programs you may have.
+> - `aider-chat` is aider's package name. **Not** `aider`, which is a different package.
+
+> **Installed Python 3.10 or 3.11 instead?** Change `-3.12` to your version,
+> like `py -3.11`, here and in [Section 10](#10-updating-aider).
+
+### Step 5.6: Check that it worked
 1. In the **new** PowerShell window, paste this and press `Enter`:
    ```powershell
    aider --version
    ```
 2. You should see a version number, like `aider 0.86.2`.
-3. If you see an error instead, see [Troubleshooting](#11-troubleshooting).
+3. If you see an error instead, see [Troubleshooting](#12-troubleshooting).
+
+> **Version looks very old (like `0.16`)?** pip used the wrong Python.
+> Redo [Step 5.5](#step-55-install-aider-with-pip) with `py -3.12`.
 
 ---
 
@@ -421,21 +477,132 @@ Type these at the aider prompt.
 ---
 
 ## 10. Updating Aider
-1. Paste the install command into PowerShell again and press `Enter`:
+1. Paste this into PowerShell and press `Enter`:
    ```powershell
-   powershell -ExecutionPolicy ByPass -c "irm https://aider.chat/install.ps1 | iex"
+   py -3.12 -m pip install -U --upgrade-strategy only-if-needed aider-chat
    ```
 2. Check the version with `aider --version`.
 
 > Your project and configuration files are not touched.
 
+> **Keep Python 3.12 installed.** Aider is installed inside it.
+> Uninstalling Python 3.12 also removes aider.
+
 ---
 
-## 11. Troubleshooting
+## 11. Uninstalling Aider
+Follow these steps if you want to remove aider from your PC.
+Your project code is **not** touched.
+
+### Step 11.1: Close aider
+1. Type `/exit` in every aider window.
+
+### Step 11.2: Pick how much to remove
+
+| You want to | Do |
+|---|---|
+| Remove aider, keep Python 3.12 | [Step 11.3](#step-113-remove-aider-only) |
+| Remove aider **and** Python 3.12 | [Step 11.4](#step-114-remove-aider-and-python-312) |
+
+> **Pick Step 11.4 if you installed Python 3.12 only for aider.**
+> It removes aider and everything pip installed with it.
+
+### Step 11.3: Remove aider only
+1. Open PowerShell.
+2. Paste this command and press `Enter`:
+   ```powershell
+   py -3.12 -m pip uninstall aider-chat
+   ```
+3. pip lists the files to remove and asks `Proceed (Y/n)?`. Type `y` and press `Enter`.
+4. Go to [Step 11.5](#step-115-remove-aiders-own-files).
+
+> **What this command does:**
+> - `pip uninstall aider-chat` removes aider from Python 3.12.
+> - It does **not** remove the helper packages pip installed with aider.
+>   They stay inside Python 3.12. Use Step 11.4 to remove those too.
+
+### Step 11.4: Remove aider and Python 3.12
+> **Check first:** other programs may need Python 3.12.
+> If you are not sure, use [Step 11.3](#step-113-remove-aider-only) instead.
+
+1. Open PowerShell.
+2. Paste this and press `Enter`. It clears pip's download cache:
+   ```powershell
+   py -3.12 -m pip cache purge
+   ```
+3. Paste this and press `Enter`:
+   ```powershell
+   winget uninstall --id Python.Python.3.12 -e
+   ```
+4. Wait for it to finish.
+5. Open File Explorer. Paste this into the address bar and press `Enter`:
+   ```
+   %LOCALAPPDATA%\Programs\Python
+   ```
+6. If a `Python312` folder is still there, delete it.
+   It holds the leftover aider packages.
+
+> **What these commands do:**
+> - `pip cache purge` deletes files pip saved while downloading. This frees disk space.
+> - `winget uninstall` removes Python 3.12, the program you installed in
+>   [Step 5.3](#step-53-install-python-312).
+> - The Python uninstaller only removes its own files. Packages added by pip,
+>   like aider, can be left in the `Python312` folder. Step 6 removes them.
+
+> **Can't find the `Python` folder?** Then nothing was left behind. Go to the next step.
+
+### Step 11.5: Remove aider's own files
+Aider saves settings and history in a few places.
+
+1. Open File Explorer. Paste this into the address bar and press `Enter`:
+   ```
+   %USERPROFILE%
+   ```
+2. Delete the `.aider` folder. It holds aider's caches.
+3. If you put `.aider` settings files here ([Step 7.5](#step-75-check-your-project-folder)),
+   delete every file that starts with `.aider`.
+4. In **each project folder** you used aider in, delete every file that starts with `.aider`:
+
+   | File | What it was |
+   |---|---|
+   | `.aider.conf.yml`, `.aider.model.settings.yml`, `.aider.model.metadata.json` | Your settings from [Section 7](#7-configuration-files) |
+   | `.aider.chat.history.md`, `.aider.input.history` | Your chat history with aider |
+   | `.aider.tags.cache.v4` | aider's map of your project |
+
+> `CONVENTIONS.md` is a normal file of your project. Keep it or delete it, as you like.
+
+### Step 11.6: Check that it worked
+1. **Close PowerShell and open a new one.**
+2. Paste this and press `Enter`:
+   ```powershell
+   aider --version
+   ```
+3. You should see an error saying `aider` is not recognized. Aider is gone.
+
+### Step 11.7: Optional: remove Git
+Only do this if you do not use Git for anything else.
+```powershell
+winget uninstall --id Git.Git -e
+```
+
+> **Your projects keep their history.** The hidden `.git` folder in each project
+> stays. (To see it: File Explorer → **View** → **Show** → **Hidden items**.) Delete it only if you want to throw away the project's saved versions.
+
+> **Removing llama.cpp too?** See the
+> [llama.cpp guide](how-to-setup-llama.md#16-uninstalling-llamacpp).
+
+---
+
+## 12. Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| `aider` is not recognized | Reopen the terminal. Still fails? Redo [Step 5.3][t-53]. |
+| `py` is not recognized | Reopen the terminal. Still fails? Redo [Step 5.3][t-53]. |
+| `No suitable Python runtime found` | Python 3.12 is not installed. Redo [Step 5.3][t-53]. |
+| `python` opens the Microsoft Store, or says "Python was not found" | Use `py -3.12` instead of `python`, as this guide does. |
+| pip fails with long build errors, or `aider --version` shows a very old version (like `0.16`) | pip ran with the wrong Python (3.13 or newer). Use `py -3.12`. See [Step 5.3][t-53]. |
+| pip warns a folder `is not on PATH` | Reopen the terminal. Still fails? Use `py -3.12 -m aider` instead of `aider`. |
+| `aider` is not recognized | Reopen the terminal. Still fails? Redo [Step 5.5][t-55], or use `py -3.12 -m aider`. |
 | `git` is not recognized | Reopen the terminal. Still fails? Redo [Step 5.1][t-51]. |
 | Aider asks which model or API key to use | It cannot find `.aider.conf.yml`. Start aider in the project folder. See [Step 6.2][t-62]. |
 | Connection refused / connection error | `start-llama.bat` is not running, or the port is wrong. See [Step 4.1][t-41]. |
@@ -444,11 +611,12 @@ Type these at the aider prompt.
 | Edits fail to apply ("SEARCH/REPLACE" errors) | Change to `edit_format: whole`. See [Step 7.3][t-73]. Or use a bigger model. |
 | `<think>` text shows up in replies | Add `reasoning_tag: think` to that model in [Step 7.3][t-73]. |
 | Replies cut off or "context window" errors | Drop files with `/drop`, or `/clear`. Or raise the context size. |
-| Replies are very slow | See [Section 10][t-l10] and [Section 11][t-l11] of the llama.cpp guide. |
+| Replies are very slow | See [Section 10][t-l10] and [Section 12][t-l11] of the llama.cpp guide. |
 | "Not a git repository" | Run `git init` in the project folder. See [Step 6.3][t-63]. |
 | YAML or JSON error when starting | Check spaces (YAML) or commas and quotes (JSON). See [Section 7][t-7]. |
 
-[t-53]: #step-53-install-aider
+[t-53]: #step-53-install-python-312
+[t-55]: #step-55-install-aider-with-pip
 [t-51]: #step-51-install-git
 [t-62]: #step-62-open-a-terminal-in-the-project-folder
 [t-41]: #step-41-start-llamacpp
@@ -462,9 +630,10 @@ Type these at the aider prompt.
 
 ---
 
-## 12. Additional Resources
+## 13. Additional Resources
 - [Aider Documentation](https://aider.chat/docs/)
 - [Aider Installation Guide](https://aider.chat/docs/install.html)
+- [Using Python on Windows (official documentation)](https://docs.python.org/3.12/using/windows.html)
 - [Aider with OpenAI-compatible APIs](https://aider.chat/docs/llms/openai-compat.html)
 - [Aider configuration file (.aider.conf.yml)](https://aider.chat/docs/config/aider_conf.html)
 - [Aider in-chat commands](https://aider.chat/docs/usage/commands.html)

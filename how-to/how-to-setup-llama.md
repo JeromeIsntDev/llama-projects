@@ -18,8 +18,9 @@ A step-by-step guide to running AI models on your own Windows PC.
 13. [Optional: Model Presets (models.ini)](#13-optional-model-presets-modelsini)
 14. [Managing Models](#14-managing-models)
 15. [Updating llama.cpp](#15-updating-llamacpp)
-16. [Troubleshooting](#16-troubleshooting)
-17. [Additional Resources](#17-additional-resources)
+16. [Uninstalling llama.cpp](#16-uninstalling-llamacpp)
+17. [Troubleshooting](#17-troubleshooting)
+18. [Additional Resources](#18-additional-resources)
 
 ---
 
@@ -56,7 +57,8 @@ A step-by-step guide to running AI models on your own Windows PC.
 - At least **8 GB of RAM**. 16 GB or more is much better.
 - A graphics card (GPU) is **highly recommended**, but **not required**.
 
-> You do **not** need Python, pip, CMake, Visual Studio or Git.
+> You do **not** need Python, pip, CMake, Visual Studio or Git for llama.cpp.
+> (The [aider guide](how-to-setup-aider.md) installs Python and Git, if you want it later.)
 
 ---
 
@@ -133,7 +135,7 @@ You will use PowerShell for most steps.
    version: 1.1.1-dev (build 13219, commit e3473aa5c)
    built with Clang 20.1.8 for Windows x86_64
    ```
-3. If you see an error instead, see [Troubleshooting](#16-troubleshooting).
+3. If you see an error instead, see [Troubleshooting](#17-troubleshooting).
 
 > **The `llama` command has several parts.** The main ones are:
 >
@@ -791,7 +793,73 @@ llama.cpp updates very often. Update it every few weeks.
 
 ---
 
-## 16. Troubleshooting
+## 16. Uninstalling llama.cpp
+Follow these steps if you want to remove llama.cpp from your PC.
+
+> **Using aider too?** Uninstall aider first. See the
+> [aider guide](how-to-setup-aider.md#11-uninstalling-aider).
+
+### Step 16.1: Close llama.cpp
+1. Close every llama.cpp window. Or click it and press `Ctrl` + `C`.
+
+### Step 16.2: Remove the llama command
+1. Open PowerShell.
+2. Paste these commands and press `Enter`:
+   ```powershell
+   Remove-Item "$env:LOCALAPPDATA\Microsoft\WindowsApps\llama.exe"
+   Remove-Item "$env:LOCALAPPDATA\llama-app" -Recurse -Force -ErrorAction SilentlyContinue
+   ```
+
+> **What these commands do:**
+> - The install command from [Step 5.1](#step-51-install-llamacpp) put **one file**,
+>   `llama.exe`, in your `WindowsApps` folder. The first line deletes it.
+> - The second line deletes the `llama-app` folder. `llama update` may leave the old
+>   version there, as `llama.exe.old`. The folder may not exist. That is fine.
+> - `$env:LOCALAPPDATA` is your `C:\Users\<YOURUSER>\AppData\Local` folder.
+
+> **Installed with winget instead?** Use this command:
+> ```powershell
+> winget uninstall --id ggml.llamacpp -e
+> ```
+
+### Step 16.3: Remove your models
+Models are the biggest files. They are **not** removed in Step 16.2.
+
+1. Open File Explorer.
+2. Paste this into the address bar and press `Enter`:
+   ```
+   %USERPROFILE%\.cache\huggingface\hub
+   ```
+3. Delete every folder that starts with `models--`.
+4. Empty the **Recycle Bin** to get the disk space back.
+
+> **Other programs can use this folder too.** Only delete models you downloaded
+> for llama.cpp. If you have no other Hugging Face programs, you can delete the
+> whole `huggingface` folder.
+
+> **Plan to reinstall later?** Skip this step. Keeping the models saves a long download.
+
+### Step 16.4: Remove your own files
+Delete the files you made yourself:
+- `start-llama.bat`
+- `models.ini` (if you made one in [Section 13](#13-optional-model-presets-modelsini))
+- The desktop shortcut (if you made one in [Step 9.6](#step-96-use-it))
+
+### Step 16.5: Check that it worked
+1. **Close PowerShell and open a new one.**
+2. Paste this and press `Enter`:
+   ```powershell
+   llama --version
+   ```
+3. You should see an error saying `llama` is not recognized. llama.cpp is gone.
+
+> **Chats in the browser** are saved by the browser itself, not by llama.cpp.
+> They are not shown once llama.cpp is gone. To delete them, clear your browser's
+> site data for `127.0.0.1`.
+
+---
+
+## 17. Troubleshooting
 This section will grow based on feedback.
 
 | Problem | Fix |
@@ -817,7 +885,7 @@ This section will grow based on feedback.
 
 ---
 
-## 17. Additional Resources
+## 18. Additional Resources
 - [llama.cpp GitHub Repository](https://github.com/ggml-org/llama.cpp)
 - [llama-server flags (official documentation)](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - [Model presets / models.ini (official documentation)](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md#model-presets)

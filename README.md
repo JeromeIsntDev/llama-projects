@@ -38,3 +38,5 @@ directly. They will be used to help configure the locally-hosted LLMs.
 respective README.md.
 - Not all projects will use the locally-hosted LLMs extensively, some projects 
 will use the LLMs as consultants; debugging and error-checking.
+- LLMs are also used to help document this project; formatting and writing of
+  guides.

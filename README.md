@@ -29,8 +29,7 @@ start, it is recommended to take a look at [how-to-setup](how-to), it
 contains the details and instructions on how to setup llama and aider.
 
 # Project List
-1. [Learning CMake](projects/learning_cmake)
-2. [Learning GoLang](projects/learning_golang)
+[WIP List](https://github.com/JeromeIsntDev/llama-projects/tree/wip-projects/projects)
 
 ## Disclaimer & AI Usage
 - LLMs beyond locally-hosted ones are not used in any of these projects 

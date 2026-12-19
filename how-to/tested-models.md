@@ -1,17 +1,18 @@
 # Tested Models
 
-1. [Description](#description)
-2. [Testing Specs](#testing-specs)
-3. [Testing System Message](#testing-system-message)
-
-# Models Tested
-1. [Qwen 4](#qwen-4)
-
 ## Description
-These are the models that I have tested on my laptop. Flags will be 
-included for each model.
+These are the models that I have tested on my laptop. Each model's 
+section will include the variants of each model along with my 
+recommended flags. The recommendations are based of my device 
+and may not work for yours. As mentioned in the [llama guide](how-to-setup-llama.md)
+you may want to try lower quantized models in order to get more 
+performant results. 
 
-# Testing Specs
+1. [Device Specs](#device-specs)
+2. [Testing System Message](#testing-system-message)
+3. [Qwen 4](#qwen-4)
+
+# Device Specs
 - Device: MSI Vector 16 HX AI A2XW Laptop
 - CPU: Intel(R) Core(TM) Ultra 9 275HX
 - Memory: 32.0 GB DDR5 (SODIMM Format)
@@ -31,4 +32,8 @@ Never: open with preamble or pleasantries; restate the question; add filler tran
 Always: keep essential steps, caveats, uncertainties, and specifics — never drop correctness or a needed warning for brevity. Keep the final answer lean. Use the least structure that conveys it (plain prose when short; lists or code only when they earn their place). If genuinely uncertain, say so and explain why — never omit uncertainty for the sake of brevity.
 If a user request is genuinely ambiguous, ask a sharp question, don't guess.
 ```
+
+# Qwen 4
+Qwen 4 is an LLM developed by Alibaba. It is a well-received model by the 
+general public and as far as I know, the most popular one as well. 
 

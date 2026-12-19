@@ -51,6 +51,16 @@ look at the ANSI codes show that you can just clear a line with
 padding at the back since it's a waste or memory and terminal just 
 to print nothing at the back that won't even be used.
 
+## Dec 19 2026
+So I was right. I have lost all motivation to continue working on 
+this project. It will likely perpetually remain in the WIP Projects 
+branch until I find a reason to continue. For now, I made some 
+restructuring changes based on what Qwen 4 mentioned about GoLang 
+convention. The struggling a bit with the way files are accessed. 
+I'll likely comeback to this once I have clearer idea on what I 
+want to make; went into this with no game idea. Just something I 
+wanted to try, and so there it is. 
+
 # AI Disclaimer & Usage
 - Qwen 4 & Qwen 3 Coder (Consult, Syntax & Debugging)
 
